@@ -1,0 +1,157 @@
+/* Internship page extras: photo collage background, tour link, pop-ups and pop-ins */
+
+/* ---------- Background art: every intern photo, faded but in colour, behind the page ---------- */
+html { background: var(--bg, #fff); }
+body.int-page { background: transparent; }
+.int-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.int-art-grid { position: absolute; inset: -40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); grid-auto-rows: 124px; grid-auto-flow: dense; gap: 6px; transform: rotate(-3deg) scale(1.08); opacity: .28; filter: saturate(1.3) brightness(1.06); }
+.int-art-grid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 8px; }
+.int-art-grid img.big { grid-column: span 2; grid-row: span 2; }
+
+/* the page keeps its own colours; only the light blue areas are slightly see-through. Dark sections are untouched. */
+/* clear change between sections: light blue sections stay solid, white sections show the photos through a light veil */
+.int-page .sec.sky { background: var(--sky); box-shadow: 0 -1px 0 rgba(31,92,153,.12), 0 1px 0 rgba(31,92,153,.12); }
+.int-page .sec:not(.sky):not(.deep) { background: color-mix(in srgb, var(--bg, #fff) 38%, transparent); }
+.int-page .sec:not(.sky):not(.deep) .sec-head p, .int-page .who p, .int-page .vmeta .small { color: var(--ink); }
+.int-page .pagehead { background: color-mix(in srgb, var(--sky) 52%, transparent); }
+.int-page .sec-head, .int-page .who > div:first-child, .int-page .req > div:first-child, .int-page .pagehead .int-hero > div:first-child, .int-page .vmeta .small, .int-page #gift-of-life > .wrap > h3 { text-shadow: 0 0 14px var(--bg, #fff), 0 0 8px var(--bg, #fff), 0 0 3px var(--bg, #fff), 0 0 1px var(--bg, #fff); }
+.int-page .pagehead .btn { text-shadow: none; }
+
+html[data-theme="night"] .int-art-grid { opacity: .13; }
+html[data-theme="night"] .int-page .sec-head, html[data-theme="night"] .int-page .who > div:first-child, html[data-theme="night"] .int-page .req > div:first-child, html[data-theme="night"] .int-page .int-hero > div:first-child { text-shadow: none; }
+html[data-theme="contrast"] .int-art { display: none; }
+html[data-theme="contrast"] .int-page .pagehead, html[data-theme="contrast"] .int-page .sec.sky { background: var(--sky); }
+html[data-theme="contrast"] .int-page .sec:not(.sky):not(.deep) { background: var(--bg, #fff); }
+@media print { .int-art { display: none; } }
+
+/* ---------- Tour link under the hero buttons ---------- */
+.int-tour { margin: .9rem 0 0; }
+.int-tour button { background: none; border: 0; padding: 0; font: inherit; font-size: .93rem; font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-shadow: none; }
+
+/* ---------- "At a glance" cards open a pop-up ---------- */
+.ess > div[data-glance] { display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; position: relative; transition: transform .2s, box-shadow .2s; }
+.ess > div[data-glance]:hover, .ess > div[data-glance]:focus-visible { transform: translateY(-3px); box-shadow: var(--lift-hi, var(--shadow)); }
+.ess > div[data-glance]:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.ess .glance-more { display: block; margin-top: auto; padding-top: .6rem; color: var(--blue); font-weight: 800; font-size: .85rem; }
+
+.int-dlg { border: 0; padding: 0; border-radius: var(--r-xl, 16px); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.int-dlg::backdrop { background: rgba(14,42,71,.55); }
+.int-dlg[open] { animation: intIn .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes intIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.int-dlg-in { position: relative; padding: 1.8rem 1.6rem 1.3rem; }
+.int-dlg-x { position: absolute; top: .8rem; right: .8rem; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.int-dlg-x svg { width: 18px; height: 18px; }
+.int-dlg h3 { font-family: var(--serif); font-size: 1.5rem; margin: 0; padding-right: 2.8rem; line-height: 1.2; }
+.int-dlg .lede-s { color: var(--ink-soft); margin: .8rem 0 1.1rem; }
+.int-dlg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.int-dlg li { background: var(--sky); border-radius: var(--r-lg); padding: .8rem .95rem; font-size: .96rem; line-height: 1.45; }
+.int-dlg-nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.int-dlg-nav .btn { padding: .55rem 1rem; min-height: 0; font-size: .9rem; }
+.int-dlg-nav span { font-size: .85rem; color: var(--muted); font-weight: 700; }
+
+/* ---------- Pop-ins: ribbon burst and fact toasts ---------- */
+.int-toast { position: fixed; left: 20px; bottom: 24px; z-index: 80; display: flex; align-items: flex-start; gap: .8rem; max-width: 380px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: var(--r-lg); padding: .9rem 1rem; box-shadow: var(--shadow); font-size: .92rem; line-height: 1.45; transform: translateX(calc(-100% - 40px)); transition: transform .6s cubic-bezier(.2,1.2,.4,1); }
+.int-toast.on { transform: none; }
+.int-toast[hidden] { display: none; }
+.int-toast a { font-weight: 700; color: var(--green-deep); }
+.int-toast-rib { color: var(--green); flex: none; }
+.int-toast-rib svg { width: 30px; height: 30px; display: block; }
+.int-toast button { flex: none; background: none; border: 0; color: var(--muted); cursor: pointer; padding: .1rem; }
+.int-toast button svg { width: 16px; height: 16px; display: block; }
+.int-burst { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.int-burst i { position: absolute; color: var(--green); opacity: 0; animation: intFly 1.4s cubic-bezier(.15,.7,.3,1) forwards; }
+.int-burst i:nth-child(3n) { color: #7FD1A6; }
+.int-burst svg { width: 30px; height: 30px; display: block; }
+@keyframes intFly { 0% { opacity: 1; transform: translate(-50%,-50%) scale(.2); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--r)); } }
+
+@media (max-width: 899.98px) {
+  .int-art-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); grid-auto-rows: 84px; gap: 4px; opacity: .22; }
+  .int-toast { left: 12px; right: 12px; max-width: none; bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+html[data-motion="reduce"] .int-toast, html[data-motion="reduce"] .int-dlg[open] { transition: none; animation: none; }
+@media (prefers-reduced-motion: reduce) { .int-toast, .int-dlg[open] { transition: none; animation: none; } }
+
+/* ---------- Intern stories: a sideways rail that moves on its own ---------- */
+#voices.vrail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 6px 4px 14px; margin: 0 -4px; scrollbar-width: thin; outline-offset: 4px; }
+#voices.vrail > .flip { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; }
+#voices-pause { display: inline-flex; align-items: center; gap: .4rem; }
+#voices-pause svg { flex: none; }
+.vmeta .pager { gap: .5rem; }
+.vmeta .rail-arrow { width: 44px; height: 44px; min-width: 44px; padding: 0; display: inline-grid; place-items: center; border-radius: 50%; border-color: var(--blue); color: var(--blue); }
+.vmeta .rail-arrow:not(:disabled):hover { background: var(--blue); color: #fff; }
+@media (max-width: 1099.98px) { #voices.vrail > .flip { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 640px) { #voices.vrail > .flip { flex-basis: 86%; } }
+/* on a phone keep the arrows clear of the floating back-to-top button */
+@media (max-width: 899.98px) { .int-page .vmeta { padding-right: 58px; } }
+/* ---------- Readable text over the photos: a soft frosted panel behind loose text in white sections ---------- */
+.int-page .sec:not(.sky):not(.deep) .sec-head,
+.int-page .who > div:first-child,
+.int-page #gift-of-life > .wrap > h3 { position: relative; background: color-mix(in srgb, var(--bg, #fff) 84%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: var(--r-lg, 14px); padding: 1rem 1.2rem; margin-left: -1.2rem; margin-right: -1.2rem; text-shadow: none; }
+.int-page #gift-of-life > .wrap > h3 { display: inline-block; padding: .5rem 1.2rem; }
+.int-page .vmeta { background: color-mix(in srgb, var(--bg, #fff) 84%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 99px; padding: .45rem .6rem .45rem 1.1rem; text-shadow: none; }
+.int-page .who > div:first-child p, .int-page .sec:not(.sky):not(.deep) .sec-head p { color: var(--ink); }
+html[data-theme="contrast"] .int-page .sec-head, html[data-theme="contrast"] .int-page .who > div:first-child, html[data-theme="contrast"] .int-page .vmeta { background: none; backdrop-filter: none; }
+
+/* ---------- Track explorer: list stays in place and matches the panel height ---------- */
+@media (min-width: 900px) {
+  .int-page .trk { align-items: stretch; }
+  .int-page .trk-tabs { position: static; top: auto; }
+  .int-page .trk-tabs button { flex: 1 1 auto; }
+}
+.trk-pane .voice-q { margin-top: 1.2rem; }
+.trk-apply { margin: 1.2rem 0 0; }
+
+/* ---------- Floating apply button ---------- */
+.int-apply-fab { position: fixed; left: 50%; bottom: 22px; z-index: 75; display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 800; font-size: .95rem; text-decoration: none; box-shadow: 0 10px 26px rgba(14,42,71,.32); transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2,1.1,.4,1), opacity .25s; }
+.int-apply-fab.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.int-apply-fab:hover { background: var(--blue-deep, #174a7c); color: #fff; }
+.int-apply-fab:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+body.touring .int-apply-fab, body.ask-open .int-apply-fab, body.menu-open .int-apply-fab { opacity: 0; pointer-events: none; }
+@media (max-width: 899.98px) {
+  .int-apply-fab { bottom: calc(82px + env(safe-area-inset-bottom)); padding: .7rem 1.1rem; font-size: .9rem; }
+  body.apply-on .int-toast { bottom: calc(140px + env(safe-area-inset-bottom)); }
+}
+html[data-motion="reduce"] .int-apply-fab { transition: none; }
+@media print { .int-apply-fab { display: none; } }
+.int-apply-fab { white-space: nowrap; }
+.int-apply-fab .l-short { display: none; }
+@media (max-width: 899.98px) { .int-apply-fab .l-long { display: none; } .int-apply-fab .l-short { display: inline; } }
+
+/* ---------- Boxes stand out from the photo background: a clear border on every card ---------- */
+.int-page { --box-line: color-mix(in srgb, var(--blue) 30%, var(--line, #d8e2ec)); }
+.int-page .lift, .int-page .trk-tabs button, .int-page .faq details, .int-page .finder, .int-page .flip-f, .int-page .trk-pane { border: 1.5px solid var(--box-line); box-shadow: 0 6px 18px rgba(14,42,71,.10); }
+.int-page .lift:hover, .int-page .trk-tabs button:hover { border-color: var(--blue); }
+.int-page .trk-tabs button[aria-selected="true"], .int-page .faq details[open] { border-color: var(--blue); }
+.int-page .flip-b { border: 1.5px solid var(--deep); }
+.int-page .xp-card { border: 1.5px solid rgba(242,193,78,.45); }
+html[data-theme="contrast"] .int-page .lift, html[data-theme="contrast"] .int-page .trk-tabs button, html[data-theme="contrast"] .int-page .flip-f { border: 2px solid #000; }
+
+/* ---------- Slide-in as you scroll (only when JavaScript is on and motion is allowed) ---------- */
+html.int-reveal .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0s); }
+html.int-reveal .rv.rv-left { transform: translateX(-40px); }
+html.int-reveal .rv.rv-right { transform: translateX(40px); }
+/* Phones: slide up instead of sideways, so nothing sticks out past the screen edge before it arrives */
+@media (max-width: 899.98px) { html.int-reveal .rv.rv-left, html.int-reveal .rv.rv-right { transform: translateY(32px); } }
+html.int-reveal .rv.in { opacity: 1; transform: none; }
+html[data-motion="reduce"].int-reveal .rv { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { html.int-reveal .rv { opacity: 1; transform: none; transition: none; } }
+@media print { html.int-reveal .rv { opacity: 1; transform: none; } }
+html.int-reveal .ess > div[data-glance].rv.in:hover, html.int-reveal .ess > div[data-glance].rv.in:focus-visible { transform: translateY(-3px); }
+
+/* ---------- Text over the photos sits in a solid box with a blue outline ---------- */
+.int-page .sec:not(.sky):not(.deep) .sec-head,
+.int-page .who > div:first-child,
+.int-page .pagehead .int-hero > div:first-child,
+.int-page #gift-of-life > .wrap > h3,
+.int-page .vmeta {
+  background: color-mix(in srgb, var(--surface, #fff) 96%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1.5px solid color-mix(in srgb, var(--blue) 60%, transparent);
+  box-shadow: 0 8px 22px rgba(14,42,71,.12);
+  text-shadow: none;
+}
+.int-page .pagehead .int-hero > div:first-child { border-radius: var(--r-lg, 14px); padding: 1.4rem 1.5rem; margin-left: -1.5rem; margin-right: 0; }
+.int-page .pagehead .int-hero > div:first-child p, .int-page .pagehead .int-hero > div:first-child .lede { color: var(--ink); }
+.int-page .pagehead .int-hero > div:first-child p[style*="ink-soft"] { color: var(--ink) !important; }
+@media (max-width: 899.98px) { .int-page .pagehead .int-hero > div:first-child { margin-left: -1rem; margin-right: -1rem; padding: 1.1rem 1rem; } }
+html[data-theme="contrast"] .int-page .sec-head, html[data-theme="contrast"] .int-page .who > div:first-child, html[data-theme="contrast"] .int-page .int-hero > div:first-child, html[data-theme="contrast"] .int-page .vmeta { background: var(--bg, #fff); border: 2px solid #000; box-shadow: none; }

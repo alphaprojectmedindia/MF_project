@@ -1,0 +1,64 @@
+/* MOHAN Foundation page tools (shared by every page). Uses the colour tokens from base.css. */
+.mft { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 56; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--sans, system-ui, sans-serif); }
+.mft svg { width: 20px; height: 20px; flex: none; }
+.mft-toggle { display: none; }
+.mft ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; filter: drop-shadow(0 8px 18px rgba(14,42,71,.25)); }
+.mft li > a, .mft li > button { position: relative; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; background: var(--deep, #0E2A47); color: #fff; cursor: pointer; text-decoration: none; font: inherit; transition: background .2s; }
+.mft li:first-child > * { border-top-left-radius: 12px; }
+.mft li:last-child > * { border-bottom-left-radius: 12px; }
+.mft li > *:hover, .mft li > *:focus-visible { background: var(--blue, #1F5C99); outline: none; }
+.mft li > button:disabled { opacity: .45; cursor: default; }
+.mft li > * > span { position: absolute; right: 100%; top: 50%; transform: translate(8px, -50%); opacity: 0; pointer-events: none; white-space: nowrap; background: var(--deep, #0E2A47); color: #fff; padding: .45rem .75rem; border-radius: 8px 0 0 8px; font-size: .85rem; font-weight: 600; transition: opacity .2s, transform .2s; }
+.mft li > *:hover > span, .mft li > *:focus-visible > span { opacity: 1; transform: translate(0, -50%); }
+.mft [data-mft="fav"].on { color: #F2C14E; }
+.mft [data-mft="voice"] { background: #1E7B4F; }
+.mft [data-mft="voice"].on { background: #C1272D; animation: mft-pulse 1.2s infinite; }
+.mft-g > a { flex-direction: column; gap: 2px; height: auto !important; padding: .5rem 0; background: #fff !important; color: var(--ink, #0E2A47) !important; border: 1px solid var(--line, #D6E0EA); border-right: 0; }
+.mft-g > a::after { content: "Google"; font-size: .56rem; font-weight: 700; color: var(--muted, #5A6B7C); }
+.mft-g > a > span { background: #fff !important; color: var(--ink, #0E2A47) !important; border: 1px solid var(--line, #D6E0EA); border-right: 0; }
+.mft-g i { font-style: normal; font-weight: 800; font-size: 1.2rem; line-height: 1; background: conic-gradient(from -45deg, #EA4335 0 25%, #4285F4 0 50%, #34A853 0 75%, #FBBC05 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes mft-pulse { 0% { box-shadow: 0 0 0 0 rgba(193,39,45,.6); } 70% { box-shadow: 0 0 0 10px rgba(193,39,45,0); } 100% { box-shadow: 0 0 0 0 rgba(193,39,45,0); } }
+
+/* microphone inside search boxes */
+.mft-mic { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; margin: 0 4px; padding: 0; border: 0; border-radius: 50%; background: var(--sky, #EAF1F8); color: var(--g, #1E7B4F); cursor: pointer; transition: background .2s, color .2s; }
+.mft-mic svg { width: 19px; height: 19px; }
+.mft-mic:hover { background: #1E7B4F; color: #fff; }
+.mft-mic.on { background: #C1272D; color: #fff; animation: mft-pulse 1.2s infinite; }
+#search-form { display: flex; align-items: center; }
+#search-form #search-q { flex: 1; min-width: 0; }
+
+/* share sheet + toast */
+.mft-sheet { position: fixed; z-index: 10002; width: 210px; padding: .55rem; display: grid; gap: 2px; background: var(--surface, #fff); color: var(--ink, #0E2A47); border: 1px solid var(--line, #D6E0EA); border-radius: 16px; box-shadow: 0 24px 48px -16px rgba(14,42,71,.35); }
+.mft-sheet[hidden] { display: none; }
+.mft-sheet b { font-size: .82rem; padding: .3rem .5rem .5rem; }
+.mft-sheet a, .mft-sheet button { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem; border-radius: 10px; color: inherit; text-decoration: none; background: none; border: 0; font: inherit; font-size: .92rem; text-align: left; cursor: pointer; }
+.mft-sheet a:hover, .mft-sheet button:hover { background: var(--sky, #EAF1F8); }
+.mft-sheet svg { width: 18px; height: 18px; color: var(--blue, #1F5C99); }
+.mft-toast { position: fixed; left: 50%; bottom: 28px; z-index: 10003; transform: translate(-50%, 20px); opacity: 0; max-width: min(460px, calc(100vw - 24px)); padding: .8rem 1.1rem; border-radius: 14px; background: var(--deep, #0E2A47); color: #fff; font: 500 .92rem/1.4 var(--sans, system-ui, sans-serif); box-shadow: 0 20px 40px -16px rgba(0,0,0,.45); display: flex; align-items: center; gap: .6rem; transition: opacity .25s, transform .25s; }
+.mft-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.mft-toast[hidden] { display: none; }
+.mft-wave { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.mft-wave i { width: 3px; border-radius: 2px; background: #6FDC9F; animation: mft-wave .9s ease-in-out infinite; }
+.mft-wave i:nth-child(2) { animation-delay: .15s; } .mft-wave i:nth-child(3) { animation-delay: .3s; }
+@keyframes mft-wave { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+
+/* phones: one small tab that opens the tools, and steps aside while scrolling */
+@media (max-width: 899.98px) {
+  .mft { top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); transform: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+  .mft.tucked { transform: translateX(110%); opacity: 0; }
+  .mft-toggle { order: 2; display: grid; place-items: center; width: 38px; height: 38px; border: 0; background: var(--deep, #0E2A47); color: #fff; border-radius: 0 0 0 12px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .mft ul { order: 1; gap: 0; }
+  .mft li { display: none; }
+  .mft li.mft-g, .mft.open li { display: block; }
+  .mft li > a, .mft li > button { width: 38px; height: 38px; border-radius: 0 !important; }
+  .mft li:first-child > * { border-top-left-radius: 12px !important; }
+  .mft-g > a { height: 42px !important; padding: 0 !important; border: 0 !important; }
+  .mft-g > a::after { display: none; }
+  .mft li > * > span { display: none; }
+  .mft.open li > * > span { display: block; opacity: 1; transform: translate(0, -50%); font-size: .8rem; }
+  .mft svg { width: 18px; height: 18px; }
+  .mft-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+html[data-motion="reduce"] .mft, html[data-motion="reduce"] .mft-toast { transition: none; }
+html[data-motion="reduce"] .mft-mic.on, html[data-motion="reduce"] .mft [data-mft="voice"].on, html[data-motion="reduce"] .mft-wave i { animation: none; }
+@media print { .mft, .mft-sheet, .mft-toast { display: none !important; } }
